@@ -1,0 +1,61 @@
+mkdir my-project && cd my-project
+
+Initialize Git:
+git init
+
+Add all existing files:
+git add .
+
+Make your first commit:
+git commit -m "Initial commit"
+
+
+Create a GitHub Repo (with GitHub CLI):
+gh repo create my-project --public --source=. --remote=origin --push
+
+If you want it private:
+gh repo create my-project --private --source=. --remote=origin --push
+
+Options you can choose:
+--public → visible to everyone
+--private → only you can see
+--internal → org-only (if in org)
+
+This will:
+Create repo on GitHub
+Link it as remote origin
+Push your commits
+
+Common Commands with gh:
+View repo in browser:
+gh repo view --web
+
+Clone repo:
+gh repo clone username/repo
+
+Create issues:
+gh issue create
+
+Create PR:
+gh pr create
+
+Push to GitHub (if not using --push):
+git remote add origin git@github.com:USERNAME/my-project.git
+git branch -M main
+git push -u origin main
+
+Making Changes Later:
+Edit files → stage → commit → push
+git add .
+git commit -m "Updated feature X"
+git push
+
+Pulling Changes (sync with GitHub):
+If you or someone else made changes on GitHub:
+git pull origin main
+
+Checking Status & Logs:
+See what changed:
+git status
+History of commits:
+git log --oneline --graph --decorate
